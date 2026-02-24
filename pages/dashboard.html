@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>DPR – Daily Progress Report</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body>
+<div class="page">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div style="flex:1;min-width:0;overflow:hidden">
+      <h1>Daily Progress Report</h1>
+      <p>Signed in as <strong id="user-name">—</strong></p>
+    </div>
+    <button class="btn-logout" onclick="logout()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+        <polyline points="16 17 21 12 16 7"/>
+        <line x1="21" y1="12" x2="9" y2="12"/>
+      </svg>
+      Sign Out
+    </button>
+  </div>
+
+  <!-- CHIPS -->
+  <div class="chips">
+    <span class="chip purple"><span class="dot"></span><span id="hdr-rec">0 Records</span></span>
+    <span class="chip green"><span class="dot"></span><span id="hdr-days">0 Full/Half</span></span>
+    <span class="chip orange"><span class="dot"></span><span id="hdr-ext">0 External</span></span>
+  </div>
+
+  <!-- ADD ENTRY FORM -->
+  <div class="card">
+    <div class="card-title">
+      <span class="card-title-icon">📋</span><span>Add Entry</span>
+    </div>
+
+    <div class="f-grp">
+      <label class="flabel">Date</label>
+      <input type="date" class="fc" id="f-date" onchange="onDateChange(this.value)">
+      <div class="day-tag" id="day-tag">Select a date to see the day</div>
+    </div>
+
+    <div class="f-grp">
+      <label class="flabel">Employee</label>
+      <select class="fc" id="f-emp" onchange="toggleCbox('cb-emp',this.value==='__c')">
+        <option value="Shubham Tiwari">Shubham Tiwari</option>
+        <option value="Ritika Singh">Ritika Singh</option>
+        <option value="Amit">Amit</option>
+        <option value="Parth">Parth</option>
+        <option value="Abdullah">Abdullah</option>
+        <option value="Navneet">Navneet</option>
+        <option value="Vandana">Vandana</option>
+        <option value="Shani">Shani</option>
+        <option value="__c">Custom…</option>
+      </select>
+      <div class="cbox" id="cb-emp">
+        <input type="text" id="ci-emp" placeholder="Type employee name…">
+        <button onclick="confirmCustom('f-emp','cb-emp','ci-emp')">✓ Add</button>
+      </div>
+    </div>
+
+    <div class="f-grp">
+      <label class="flabel">Designation</label>
+      <select class="fc" id="f-des" onchange="toggleCbox('cb-des',this.value==='__c')">
+        <option value="QA">QA</option>
+        <option value="PR">PR</option>
+        <option value="ACM">ACM</option>
+        <option value="OPS">OPS</option>
+        <option value="__c">Custom…</option>
+      </select>
+      <div class="cbox" id="cb-des">
+        <input type="text" id="ci-des" placeholder="Type designation…">
+        <button onclick="confirmCustom('f-des','cb-des','ci-des')">✓ Add</button>
+      </div>
+    </div>
+
+    <div class="f-grp">
+      <label class="flabel">Task Name</label>
+      <select class="fc" id="f-task" onchange="toggleCbox('cb-task',this.value==='__c')">
+        <option value="QA">QA</option>
+        <option value="Pdf editing">Pdf editing</option>
+        <option value="Pdf editing+QA">Pdf editing+QA</option>
+        <option value="Video Working">Video Working</option>
+        <option value="Video searching">Video searching</option>
+        <option value="Video searching+Video Working">Video searching+Video Working</option>
+        <option value="Cap Cut Audio Working">Cap Cut Audio Working</option>
+        <option value="QA of Audio files">QA of Audio files</option>
+        <option value="QA of pdf">QA of pdf</option>
+        <option value="QA of pdf+Audio files">QA of pdf+Audio files</option>
+        <option value="__c">Custom…</option>
+      </select>
+      <div class="cbox" id="cb-task">
+        <input type="text" id="ci-task" placeholder="Type task name…">
+        <button onclick="confirmCustom('f-task','cb-task','ci-task')">✓ Add</button>
+      </div>
+    </div>
+
+    <div class="f-grp">
+      <label class="flabel">Pages / Count</label>
+      <input type="text" class="fc" id="f-pages" placeholder="e.g. 30, N.A, 14+16=30">
+    </div>
+
+    <div class="f-grp">
+      <label class="flabel">Working</label>
+      <select class="fc" id="f-work">
+        <option value="Full day">Full day</option>
+        <option value="Half day">Half day</option>
+        <option value="Incomplete">Incomplete</option>
+        <option value="Leave">Leave</option>
+        <option value="Off">Off</option>
+        <option value="Comp off">Comp off</option>
+        <option value="Sunday">Sunday</option>
+      </select>
+    </div>
+
+    <div class="f-grp">
+      <label class="flabel">External Works</label>
+      <select class="fc" id="f-ext" onchange="toggleCbox('cb-ext',this.value==='__c')">
+        <option value="">— None —</option>
+        <option value="Meeting">Meeting</option>
+        <option value="Software Training">Software Training</option>
+        <option value="Audio transcription">Audio transcription</option>
+        <option value="Video Work">Video Work</option>
+        <option value="Audit Support">Audit Support</option>
+        <option value="Documentation">Documentation</option>
+        <option value="__c">Other (Custom…)</option>
+      </select>
+      <div class="cbox" id="cb-ext">
+        <input type="text" id="ci-ext" placeholder="Describe external work…">
+        <button onclick="confirmCustom('f-ext','cb-ext','ci-ext')">✓ Add</button>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="addRow()">＋ Add Row</button>
+      <button class="btn btn-ghost" onclick="clearForm()">Clear</button>
+    </div>
+
+    <div class="mini-row">
+      <div class="mini-card"><div class="mini-val purple" id="s-entries">0</div><div class="mini-lbl">Entries</div></div>
+      <div class="mini-card"><div class="mini-val green" id="s-days">0</div><div class="mini-lbl">Full/Half</div></div>
+      <div class="mini-card"><div class="mini-val orange" id="s-ext">0</div><div class="mini-lbl">External</div></div>
+    </div>
+  </div>
+
+  <!-- TABLE -->
+  <div class="card">
+    <div class="tbl-head">
+      <span class="tbl-title">📊 Progress Entries</span>
+      <button class="btn btn-ghost btn-sm" onclick="openQA()">⚙ Quick Actions</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th><th>Date</th><th>Day</th><th>Employee</th>
+            <th>Designation</th><th>Task Name</th><th>Pages</th>
+            <th>Working</th><th>External Works</th><th>Del</th>
+          </tr>
+        </thead>
+        <tbody id="tbody">
+          <tr><td colspan="10">
+            <div class="empty"><div class="ei">📂</div><p>No entries yet.<br>Fill the form above and tap <strong>+ Add Row</strong>.</p></div>
+          </td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div><!-- .page -->
+
+<!-- FAB: simple onclick — no addEventListener, no wiring script -->
+<button class="fab" onclick="openQA()">☰</button>
+
+<!-- QUICK ACTIONS OVERLAY
+     onclick="closeQA()" on the dark backdrop (.ov)
+     onclick="event.stopPropagation()" on the white sheet (.ov-box) -->
+<div class="ov" id="qa-ov" onclick="closeQA()">
+  <div class="ov-box" onclick="event.stopPropagation()">
+    <span class="ov-drag"></span>
+    <div class="ov-head">
+      <span class="ov-title">⚡ Quick Actions</span>
+      <button class="xbtn" onclick="closeQA()">✕</button>
+    </div>
+
+    <div class="qa-section-lbl">Actions</div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:8px">
+      <button class="expbtn" onclick="closeQA();openPwd()">🔒 Set / Change Password</button>
+      <button class="expbtn" onclick="document.getElementById('upfile').click()">📤 Upload XLSX / CSV</button>
+      <input type="file" id="upfile" accept=".xlsx,.csv" style="display:none" onchange="handleUpload(this)">
+    </div>
+
+    <div class="qa-section-lbl">Export</div>
+    <div class="exp-grid">
+      <button class="expbtn" onclick="doExport('xlsx')">📊 Export XLSX</button>
+      <button class="expbtn" onclick="doExport('csv')">📄 Export CSV</button>
+      <button class="expbtn" onclick="doExport('word')">📝 Export Word</button>
+      <button class="expbtn" onclick="doExport('pdf')">🖨 Export PDF</button>
+      <button class="expbtn" onclick="doExport('jpg')">🖼 Export JPG</button>
+      <button class="expbtn" onclick="doExport('print')">👁 Preview</button>
+    </div>
+
+    <div class="qa-section-lbl">Filters</div>
+    <div class="f-grp"><input type="date" class="fc-f" id="fi-date"></div>
+    <div class="frow">
+      <select class="fc-f" id="fi-month">
+        <option value="">All Months</option>
+        <option>January</option><option>February</option><option>March</option>
+        <option>April</option><option>May</option><option>June</option>
+        <option>July</option><option>August</option><option>September</option>
+        <option>October</option><option>November</option><option>December</option>
+      </select>
+      <select class="fc-f" id="fi-year">
+        <option value="">All Years</option>
+        <option>2023</option><option>2024</option><option>2025</option><option>2026</option>
+      </select>
+    </div>
+    <div class="f-grp"><select class="fc-f" id="fi-emp"><option value="">All Employees</option></select></div>
+    <div class="f-grp"><input type="text" class="fc-f" id="fi-name" placeholder="Search by employee name…"></div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary btn-sm" onclick="applyFilters()">Apply Filters</button>
+      <button class="btn btn-ghost btn-sm" onclick="resetFilters()">Reset</button>
+      <button class="btn btn-sm" style="background:#fee2e2;color:#ef4444" onclick="clearAllData()">🗑 Clear All</button>
+    </div>
+  </div>
+</div>
+
+<!-- PASSWORD OVERLAY -->
+<div class="ov ov-pwd" id="pwd-ov" onclick="closePwd()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="ov-head">
+      <span class="ov-title">🔒 Set Password</span>
+      <button class="xbtn" onclick="closePwd()">✕</button>
+    </div>
+    <div class="f-grp">
+      <label class="flabel">New Password</label>
+      <input type="password" class="fc" id="npwd" placeholder="Enter new password">
+    </div>
+    <div class="f-grp">
+      <label class="flabel">Confirm Password</label>
+      <input type="password" class="fc" id="cpwd" placeholder="Confirm password">
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="savePwd()">Save</button>
+      <button class="btn btn-ghost" onclick="closePwd()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/dashboard.js"></script>
+</body>
+</html>

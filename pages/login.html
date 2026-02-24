@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DPR – Sign In</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/auth.css">
+</head>
+<body>
+
+<div class="auth-layout">
+
+  <!-- ════ LEFT PANEL ════ -->
+  <div class="left-panel left-panel-login panel-anim">
+    <div class="grid-lines"></div>
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-br"></div>
+
+    <!-- Brand -->
+    <div class="brand slide-anim" style="position:relative;z-index:1">
+      <div class="brand-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0e0d0a" stroke-width="2.5" stroke-linecap="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <span class="brand-name">DPR</span>
+    </div>
+
+    <!-- Decorative rings -->
+    <div class="ring-art">
+      <div class="deco-ring ring1"></div>
+      <div class="deco-ring ring2"></div>
+      <div class="deco-ring ring3"></div>
+      <div class="ring-center">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round">
+          <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Copy -->
+    <div class="panel-copy" style="position:relative;z-index:1">
+      <div class="gold-bar"></div>
+      <h2>Welcome<br>back.</h2>
+      <p>Sign in to access your Daily Progress Report workspace. Your data is safe.</p>
+      <div class="dot-row">
+        <div class="dot dot-active"></div>
+        <div class="dot dot-passive"></div>
+        <div class="dot dot-passive"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ FORM PANEL ════ -->
+  <div class="form-panel">
+    <div class="form-inner">
+
+      <!-- Mobile brand -->
+      <div class="brand brand-sm a1" style="margin-bottom:36px;display:none" id="mobile-brand">
+        <div class="brand-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0e0d0a" stroke-width="2.5" stroke-linecap="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <span class="brand-name">DPR</span>
+      </div>
+
+      <!-- Heading -->
+      <div class="a1" style="margin-bottom:32px">
+        <p class="page-eyebrow">Member Access</p>
+        <h1 class="page-title">Sign in to your<br>account</h1>
+        <p class="page-sub">
+          Don't have an account?
+          <a href="signup.html">Create one free →</a>
+        </p>
+      </div>
+
+      <!-- Form -->
+      <form id="loginForm" novalidate autocomplete="on">
+
+        <!-- Email -->
+        <div class="field a2">
+          <label class="field-label" for="email">Email Address</label>
+          <div class="inp-wrap">
+            <input type="email" id="email" name="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              aria-describedby="email-err"
+              aria-required="true"
+              spellcheck="false">
+          </div>
+          <div class="err-msg" id="email-err" role="alert" aria-live="polite">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span id="email-err-text"></span>
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div class="field a3">
+          <div class="field-row">
+            <label class="field-label" for="password">Password</label>
+            <a href="#" class="forgot-link" onclick="handleForgotPassword(event)">Forgot password?</a>
+          </div>
+          <div class="inp-wrap">
+            <input type="password" id="password" name="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              aria-describedby="pwd-err"
+              aria-required="true">
+            <button type="button" class="toggle-pwd" id="togglePwd"
+              onclick="DPR.togglePwd('password','eye-show','eye-hide','togglePwd')"
+              aria-label="Show password">
+              <svg id="eye-show" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+              </svg>
+              <svg id="eye-hide" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
+            </button>
+          </div>
+          <div class="err-msg" id="pwd-err" role="alert" aria-live="polite">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span id="pwd-err-text"></span>
+          </div>
+        </div>
+
+        <!-- Remember Me -->
+        <div class="field a4" style="margin-bottom:28px">
+          <label class="custom-checkbox">
+            <input type="checkbox" id="rememberMe" name="remember">
+            <span class="checkbox-label">Keep me signed in for 30 days</span>
+          </label>
+        </div>
+
+        <!-- Submit -->
+        <div class="a5">
+          <button type="submit" class="submit-btn" id="submitBtn">
+            <span class="btn-text">Sign In</span>
+            <div class="spinner"></div>
+          </button>
+        </div>
+
+        <!-- General error -->
+        <div class="gen-err" id="gen-err" role="alert" aria-live="assertive">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span id="gen-err-text"></span>
+        </div>
+      </form>
+
+      <!-- Divider + Social -->
+      <div class="a6">
+        <div class="divider"><span class="divider-text">or continue with</span></div>
+        <div class="social-row">
+          <button class="social-btn" type="button" onclick="socialLogin('Google')">
+            <svg width="17" height="17" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+            Google
+          </button>
+          <button class="social-btn" type="button" onclick="socialLogin('GitHub')">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.483 0-.237-.009-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.154-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.741 0 .269.18.579.688.481C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+            GitHub
+          </button>
+        </div>
+      </div>
+
+      <p class="auth-footer a7">
+        By signing in you agree to our
+        <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+      </p>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"><div class="tdot"></div><span id="toast-text"></span></div>
+
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/auth.js"></script>
+<script>
+// ── Redirect if already logged in ─────────────────────────────────────────
+DPR.session.redirectIfAuth();
+
+// ── Show mobile brand on small screens ───────────────────────────────────
+if (window.innerWidth <= 768) {
+  document.getElementById('mobile-brand').style.display = 'flex';
+}
+
+// ── Real-time error clearing ──────────────────────────────────────────────
+document.getElementById('email').addEventListener('input',    function() { if (this.value) DPR.clrErr('email'); });
+document.getElementById('password').addEventListener('input', function() { if (this.value) DPR.clrErr('password'); });
+
+// ── Validate ─────────────────────────────────────────────────────────────
+function validate() {
+  var email = document.getElementById('email').value.trim();
+  var pwd   = document.getElementById('password').value;
+  var ok    = true;
+  DPR.clrErr('email'); DPR.clrErr('password'); DPR.clrGenErr();
+
+  if (!email)                       { DPR.setErr('email', 'Email address is required.');         ok = false; }
+  else if (!DPR.validEmail(email))  { DPR.setErr('email', 'Please enter a valid email address.'); ok = false; }
+  if (!pwd)                         { DPR.setErr('password', 'Password is required.');            ok = false; }
+  else if (pwd.length < 6)          { DPR.setErr('password', 'Password must be at least 6 characters.'); ok = false; }
+  return ok;
+}
+
+// ── Submit ────────────────────────────────────────────────────────────────
+document.getElementById('loginForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  if (!validate()) return;
+
+  var btn      = document.getElementById('submitBtn');
+  var email    = document.getElementById('email').value.trim();
+  var password = document.getElementById('password').value;
+  var remember = document.getElementById('rememberMe').checked;
+
+  btn.classList.add('loading'); btn.disabled = true;
+
+  try {
+    var data = await DPR.api.post('/auth/login', { email: email, password: password });
+    // Real credentials verified by the server — save session and go
+    DPR.session.save(data.user, data.token, remember);
+    DPR.toast('Welcome back, ' + data.user.name + '! Redirecting…', 'success');
+    setTimeout(function() { window.location.href = 'dashboard.html'; }, 1200);
+  } catch (err) {
+    btn.classList.remove('loading'); btn.disabled = false;
+    var msg = err.error || 'Login failed. Please try again.';
+    DPR.setGenErr(msg);
+    document.getElementById('password').value = '';
+    document.getElementById('password').focus();
+    DPR.toast(msg, 'error');
+  }
+});
+
+// ── Forgot password ───────────────────────────────────────────────────────
+function handleForgotPassword(e) {
+  e.preventDefault();
+  var email = document.getElementById('email').value.trim();
+  if (!email || !DPR.validEmail(email)) {
+    DPR.clrErr('email');
+    DPR.setErr('email', 'Enter your email above first, then click Forgot password.');
+    document.getElementById('email').focus();
+    return;
+  }
+  DPR.toast('Reset link sent to ' + email, 'success');
+}
+
+// ── Social Login ──────────────────────────────────────────────────────────
+function socialLogin(provider) { DPR.toast('Redirecting to ' + provider + '…', ''); }
+
+// ── Restore remembered email ──────────────────────────────────────────────
+var saved = DPR.session.remembered();
+if (saved) {
+  document.getElementById('email').value    = saved;
+  document.getElementById('rememberMe').checked = true;
+  document.getElementById('password').focus();
+}
+</script>
+</body>
+</html>

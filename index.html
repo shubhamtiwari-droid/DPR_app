@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DPR – Daily Progress Report</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Lato', sans-serif;
+    background: #141414;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+  }
+  .loader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+  .logo {
+    width: 52px; height: 52px;
+    background: #c9a84c;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 8px 28px rgba(201,168,76,.35);
+  }
+  .brand {
+    font-family: Georgia, serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #f0ede6;
+    letter-spacing: .1em;
+  }
+  .spinner {
+    width: 22px; height: 22px;
+    border: 2.5px solid rgba(201,168,76,.2);
+    border-top-color: #c9a84c;
+    border-radius: 50%;
+    animation: spin .7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<div class="loader">
+  <div class="logo">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0e0d0a" stroke-width="2.5" stroke-linecap="round">
+      <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+      <path d="M2 17l10 5 10-5"/>
+      <path d="M2 12l10 5 10-5"/>
+    </svg>
+  </div>
+  <span class="brand">DPR</span>
+  <div class="spinner"></div>
+</div>
+
+<script>
+// ── Entry-point router ────────────────────────────────────────────────────
+// Checks for an active session and routes accordingly.
+// All auth state is stored in sessionStorage so it clears on tab close.
+(function () {
+  var session = null;
+  try {
+    var raw = sessionStorage.getItem('dpr_session');
+    if (raw) session = JSON.parse(raw);
+  } catch (e) {}
+
+  // Give loader a brief moment to render, then navigate
+  setTimeout(function () {
+    if (session && session.email) {
+      window.location.replace('pages/dashboard.html');
+    } else {
+      window.location.replace('pages/login.html');
+    }
+  }, 400);
+})();
+</script>
+</body>
+</html>

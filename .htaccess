@@ -1,0 +1,25 @@
+Options -Indexes
+RewriteEngine On
+
+# ── Ensure Authorization header is passed to PHP ──────────────────────────
+# Standard Apache
+SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
+# Some PHP-CGI environments
+RewriteCond %{HTTP:Authorization} ^(.*)
+RewriteRule ^api/ - [E=HTTP_AUTHORIZATION:%1]
+# Some redirect scenarios
+RewriteCond %{REDIRECT_HTTP_AUTHORIZATION} ^(.*)
+RewriteRule ^api/ - [E=HTTP_AUTHORIZATION:%1]
+
+# ── CORS preflight (OPTIONS) ──────────────────────────────────────────────
+RewriteCond %{REQUEST_METHOD} OPTIONS
+RewriteRule ^api/ api/router.php [QSA,L]
+
+# ── Route every /api/* request to the PHP router ─────────────────────────
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^api/(.*)$ api/router.php [QSA,L]
+
+# ── Serve static frontend files normally ─────────────────────────────────
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^$ index.html [L]

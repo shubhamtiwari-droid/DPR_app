@@ -1,0 +1,6 @@
+upload.ps1
+fix_upload.ps1
+xauth_fix_upload.ps1
+final_upload.ps1
+.gemini/
+*.log
